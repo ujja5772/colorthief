@@ -324,6 +324,14 @@ html.bi .hubc .htitle .tr{font-family:var(--f-t);font-weight:800;font-size:17px;
 .lrabc span{display:inline-block;margin:0 4mm;font-weight:700;font-size:13pt}.lrok{letter-spacing:2mm}.lrft{margin-top:2mm;font-size:10pt}
 #printArea.ws.one,.wsa4.one{grid-template-columns:1fr!important}
 .lrws.dense .lrt td{padding:.2mm 1.5mm}.lrws.dense .lrabc span{font-size:11pt}.lrws.dense .lrok{font-size:9pt}.lrws.dense .wsi{margin:1mm 0}
+.grw{max-width:1100px;margin:0 auto;padding:14px 18px}
+.grcur{padding:16px;margin-bottom:12px}.grans{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:19px}.grans span{display:inline-flex;align-items:center;gap:6px}
+.grbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grb{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid #E6DCCB;background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit}
+.grb b{font-family:var(--f-d);font-weight:400;font-size:34px;line-height:1}.grb span{font-size:13px;color:var(--soft,#777);text-align:center}.grb.on{border-color:#2FA35B;background:#DFF3E4}
+.grlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.grrow{display:flex;flex-direction:column;align-items:center;border:2px solid #E6DCCB;background:#fff;border-radius:12px;padding:6px;cursor:pointer;font:inherit}
+.grrow b{font-family:var(--f-d);font-weight:400;font-size:22px}.grrow.done{background:#EAF6EE}.grrow.cur{border-color:#2B2638;box-shadow:0 0 0 3px #FFC93C}
 </style>
 </head>
 <body>
@@ -684,7 +692,7 @@ async function renderOral(){
 }
 function drawRoster(){stopBlink();
   const left=OR.rows.filter(r=>r.oral_score==null);
-  app.innerHTML=shell(`<div class="row" style="justify-content:space-between;margin-bottom:16px"><div><h1 style="font-size:40px">🕵️ 범인을 찾아라 · ${esc(CLS)}반</h1><p class="soft" style="margin:4px 0 0;font-size:20px">목격자가 앞으로 나와요. 반 친구들이 묻고, 목격자가 대답하면, 다 함께 진짜 범인을 골라요.</p></div><div class="row"><div class="row" style="gap:6px;background:#fff;border-radius:14px;padding:6px 10px"><b style="font-family:var(--f-d);font-weight:400">질문</b>${[2,3,5].map(n=>`<button class="sbtn ${OCFG.n===n?'on':''}" data-cfgn="${n}" style="padding:4px 12px">${n}곳</button>`).join('')}<b style="font-family:var(--f-d);font-weight:400;margin-left:8px">라인업</b><button class="sbtn ${OCFG.lineup?'on':''}" data-cfgl="1" style="padding:4px 12px">${OCFG.lineup?'켜기':'끄기'}</button><button class="btn sm yel" id="lrBtn" style="margin-left:8px">🖨 듣기 기록지</button><button class="btn sm go" id="pcBtn" style="margin-left:6px">🖨 그림 카드</button><small class="soft">한 명당 약 ${OCFG.n*10+(OCFG.lineup?30:10)}초</small></div><span class="pill">남은 목격자 ${left.length} / ${OR.rows.length}</span><button class="btn yel big" id="rnd" ${left.length?'':'disabled'}>🎲 다음 목격자 뽑기</button></div></div>
+  app.innerHTML=shell(`<div class="row" style="justify-content:space-between;margin-bottom:16px"><div><h1 style="font-size:40px">🕵️ 범인을 찾아라 · ${esc(CLS)}반</h1><p class="soft" style="margin:4px 0 0;font-size:20px">목격자가 앞으로 나와요. 반 친구들이 묻고, 목격자가 대답하면, 다 함께 진짜 범인을 골라요.</p></div><div class="row"><div class="row" style="gap:6px;background:#fff;border-radius:14px;padding:6px 10px"><b style="font-family:var(--f-d);font-weight:400">질문</b>${[2,3,5].map(n=>`<button class="sbtn ${OCFG.n===n?'on':''}" data-cfgn="${n}" style="padding:4px 12px">${n}곳</button>`).join('')}<b style="font-family:var(--f-d);font-weight:400;margin-left:8px">라인업</b><button class="sbtn ${OCFG.lineup?'on':''}" data-cfgl="1" style="padding:4px 12px">${OCFG.lineup?'켜기':'끄기'}</button><button class="btn sm yel" id="lrBtn" style="margin-left:8px">🖨 듣기 기록지</button><button class="btn sm go" id="pcBtn" style="margin-left:6px">🖨 그림 카드</button><button class="btn sm blue" id="gwBtn" style="margin-left:6px">🪟 채점 창 따로 열기</button><small class="soft">한 명당 약 ${OCFG.n*10+(OCFG.lineup?30:10)}초</small></div><span class="pill">남은 목격자 ${left.length} / ${OR.rows.length}</span><button class="btn yel big" id="rnd" ${left.length?'':'disabled'}>🎲 다음 목격자 뽑기</button></div></div>
    ${OR.rows.length?`<div class="roster">${OR.rows.map(r=>`<button class="rbtn ${r.oral_score!=null?'done':''}" data-id="${r.id}">${esc(r.student_no)}번<small>${r.oral_score!=null?'✅ 발표 완료':'아직 안 했어요'}</small></button>`).join('')}</div>`:'<div class="card"><p style="font-family:var(--f-d);font-size:24px;margin:0">아직 제출한 수사 파일이 없어요. 1차시에 학생들이 먼저 제출해야 해요.</p></div>'}`);
   $$('.rbtn').forEach(b=>b.onclick=()=>startCase(OR.rows.find(r=>r.id===b.dataset.id)));
   $$('[data-cfgn]').forEach(b=>b.onclick=()=>{OCFG.n=+b.dataset.cfgn;LS.set('mt_oral_cfg2',OCFG);drawRoster()});
@@ -693,7 +701,7 @@ function drawRoster(){stopBlink();
   const rnd=$('#rnd');if(rnd)rnd.onclick=()=>{const l=OR.rows.filter(r=>r.oral_score==null);if(l.length)startCase(pick(l))};
 }
 function makeDecoys(colors,parts=[1,2,3,4,5]){const out=[],seen=new Set([JSON.stringify(colors)]);let g=0;while(out.length<3&&g++<300){const d=Object.assign({},colors);const n=Math.random()<.55?1:2;shuffle(parts).slice(0,Math.min(n,parts.length)).forEach(p=>{d[p]=pick(W9.filter(c=>c!==colors[p]))});const s=JSON.stringify(d);if(!seen.has(s)){seen.add(s);out.push(d)}}return out}
-function startCase(r){OR.cur=r;OR.step=0;OR.phase='ask';OR.parts=OCFG.n>=5?[1,2,3,4,5]:shuffle([1,2,3,4,5]).slice(0,OCFG.n).sort((x,y)=>x-y);const opts=shuffle([{real:true,colors:r.colors},...makeDecoys(r.colors,OR.parts).map(c=>({real:false,colors:c}))]);OR.lineup=opts;OR.pickd=null;drawCase()}
+function startCase(r){OR.cur=r;ocPost({t:'case',id:r.id,cls:CLS});OR.step=0;OR.phase='ask';OR.parts=OCFG.n>=5?[1,2,3,4,5]:shuffle([1,2,3,4,5]).slice(0,OCFG.n).sort((x,y)=>x-y);const opts=shuffle([{real:true,colors:r.colors},...makeDecoys(r.colors,OR.parts).map(c=>({real:false,colors:c}))]);OR.lineup=opts;OR.pickd=null;drawCase()}
 function peekWitness(r){const ov=document.createElement('div');ov.className='peekov';let t=5;
   ov.innerHTML=`<div class="peekhd">🙈 다른 친구들은 눈을 감아요! <b id="pkT">${t}</b></div><p class="peeksub">${esc(r.student_no)}번 목격자만 보세요 · 내가 칠한 범인이에요</p><canvas class="sus" id="pkC" style="height:min(58vh,560px);width:auto"></canvas><button class="btn big" id="pkX">다 봤어요 ✕</button>`;
   document.body.appendChild(ov);paintSus($('#pkC',ov),r.suspect,r.colors,{markers:true});
@@ -714,7 +722,7 @@ function drawCase(){
      ${OR.phase==='reveal'?`<p style="margin:0;font-size:24px;font-family:var(--f-d)">${OR.lineup[OR.pickd].real?'<span class="en">"That\'s right!"</span> 목격자의 설명이 정확했어요!':'초록색 테두리가 진짜 범인이에요. 어디가 달랐을까요?'}</p>`:'<p style="margin:0;font-size:22px;font-family:var(--f-d)" class="soft">반 친구들이 고른 용의자를 눌러요.</p>'}
      <div class="lineup">${OR.lineup.map((o,i)=>`<button class="lu ${OR.phase==='reveal'?(o.real?'real':(i===OR.pickd?'wrong':'')):''}" data-lu="${i}"><b>${'ABCD'[i]}</b><canvas class="sus" data-lc="${i}" style="height:min(44vh,460px);width:auto"></canvas></button>`).join('')}</div>
      ${OR.phase==='reveal'?'<div class="row" style="justify-content:center"><button class="btn" id="back">명단으로</button><button class="btn yel big" id="nextw">🎲 다음 목격자</button></div>':''}</div>`}
-  app.innerHTML=shell(`<div style="padding-bottom:260px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn sm" id="toRoster">◀ 명단</button><h2 style="font-size:32px">🙋 목격자: ${esc(r.student_no)}번</h2><span></span></div>${body}</div>`+teacherPanel());
+  app.innerHTML=shell(`<div style="padding-bottom:260px"><div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn sm" id="toRoster">◀ 명단</button><h2 style="font-size:32px">🙋 목격자: ${esc(r.student_no)}번</h2><button class="btn sm blue" id="gwBtn">🪟 채점 창</button></div>${body}</div>`+teacherPanel());
   $('#toRoster').onclick=drawRoster;bindPanel();window.scrollTo(0,0);
   if(OR.phase==='ask'){const cv=$('#sc');startBlink(cv,r.suspect,{},OR.parts[OR.step],{markers:false});
     const askT=`Look at the ${S.en[OR.parts[OR.step]-1]}. What color is it?`;hush();setTimeout(()=>speak(askT),300);
@@ -722,7 +730,7 @@ function drawCase(){
     $('#next').onclick=()=>{if(OR.step<OR.parts.length-1){OR.step++;drawCase()}else{stopBlink();OR.phase=OCFG.lineup?'lineup':'answer';drawCase();if(!OCFG.lineup){confetti(100);ding(true);hush();speak("That's right!")}}}}
   else if(OR.phase==='answer'){paintSus($('#ans'),r.suspect,r.colors,{markers:true});$('#back').onclick=drawRoster;$('#nextw').onclick=nextWitness}
   else{$$('canvas[data-lc]').forEach(c=>paintSus(c,r.suspect,OR.lineup[+c.dataset.lc].colors,{scale:.56}));
-    if(OR.phase==='lineup')$$('[data-lu]').forEach(b=>b.onclick=async()=>{OR.pickd=+b.dataset.lu;OR.phase='reveal';const hit=OR.lineup[OR.pickd].real;r.lineup=hit?'hit':'miss';drawCase();if(hit){confetti(140);ding(true);hush();speak("That's right!")}else ding(false);try{await saveScores(r)}catch(e){}});
+    if(OR.phase==='lineup')$$('[data-lu]').forEach(b=>b.onclick=async()=>{OR.pickd=+b.dataset.lu;OR.phase='reveal';const hit=OR.lineup[OR.pickd].real;r.lineup=hit?'hit':'miss';ocPost({t:'lineup',id:r.id,v:r.lineup});drawCase();if(hit){confetti(140);ding(true);hush();speak("That's right!")}else ding(false);try{await saveScores(r)}catch(e){}});
     else{$('#back').onclick=drawRoster;$('#nextw').onclick=nextWitness}}
 }
 function nextWitness(){const r=OR.cur;const l=OR.rows.filter(x=>x.oral_score==null&&x!==r);if(l.length)startCase(pick(l));else{toast('모든 목격자가 발표했어요! 🎉');drawRoster()}}
@@ -739,7 +747,7 @@ function bindPanel(){const r=OR.cur;
   const close=()=>{tp.hidden=true;tb.hidden=false};
   tb.onclick=()=>{tp.hidden=false;tb.hidden=true};$('#tpMin').onclick=close;
   const setO=async(v,silent)=>{r.oral_score=v;$$('[data-o]').forEach(b=>b.classList.toggle('on',+b.dataset.o===v));tb.classList.add('saving');
-    try{await saveScores(r);tb.classList.remove('saving');tb.classList.add('done');$('#saveSt').textContent='✅ 저장했어요';if(!silent)setTimeout(close,700)}
+    try{await saveScores(r);ocPost({t:'score',id:r.id,oral:v});tb.classList.remove('saving');tb.classList.add('done');$('#saveSt').textContent='✅ 저장했어요';if(!silent)setTimeout(close,700)}
     catch(e){tb.classList.remove('saving');tb.classList.add('err');$('#saveSt').textContent='⚠️ 저장 실패 — 다시 눌러 주세요';tp.hidden=false;tb.hidden=true}};
   $$('[data-o]').forEach(b=>b.onclick=()=>setO(+b.dataset.o));
   $('#memo').onchange=async e=>{r.memo=e.target.value;try{await saveScores(r);$('#saveSt').textContent='✅ 메모 저장'}catch(err){$('#saveSt').textContent='⚠️ 저장 실패'}};
@@ -1703,7 +1711,48 @@ async function lrPrint(){const ov=document.createElement('div');ov.className='ws
     const pg=$('.wspage',ov),a4=$('.wsa4',ov);a4.style.zoom=1;const z=Math.min(1,(pg.clientWidth-16)/a4.offsetWidth,(pg.clientHeight-16)/a4.offsetHeight);a4.style.zoom=z;applyBI()};
   draw()}
 document.addEventListener('click',e=>{if(e.target.closest('#lrBtn'))lrPrint()});
+/* ---------- 🪟 채점 창 (두 번째 모니터) : 같은 브라우저 창끼리 BroadcastChannel로 연결 ---------- */
+let OC=null;try{OC=new BroadcastChannel('mt_oral')}catch(e){}
+function ocPost(m){try{OC&&OC.postMessage(m)}catch(e){}}
+function openGrader(){const w=window.open(location.pathname+'#grader','mt_grader','popup=yes,width=980,height=900');if(!w)toast('팝업이 막혔어요. 주소창 오른쪽에서 팝업을 허용해 주세요');else{try{w.focus()}catch(e){}setTimeout(()=>{if(OR.cur)ocPost({t:'case',id:OR.cur.id,cls:CLS})},1500)}}
+document.addEventListener('click',e=>{if(e.target.closest('#gwBtn'))openGrader()});
+const IS_GRADER=location.hash==='#grader';
+if(!IS_GRADER&&OC)OC.addEventListener('message',e=>{const m=e.data||{};
+  if(m.t==='hello'&&OR.cur)ocPost({t:'case',id:OR.cur.id,cls:CLS});
+  if(m.t==='score'||m.t==='memo'){const r=OR.rows.find(x=>x.id===m.id);if(!r)return;if(m.t==='score')r.oral_score=m.oral;else r.memo=m.memo;
+    if(ROUTE.name==='oral'){if(OR.phase==='roster')drawRoster();else if(OR.cur===r){const tb=$('#tpBtn');if(tb)tb.classList.toggle('done',r.oral_score!=null);$$('[data-o]').forEach(b=>b.classList.toggle('on',+b.dataset.o===r.oral_score))}}}});
+let GR={rows:[],cur:null};
+async function renderGrader(){
+  if(!PIN)return pinGate(renderGrader);
+  document.title='🔒 채점 창 · 색깔을 훔쳐간 범인';
+  app.innerHTML='<p style="font-family:var(--f-d);font-size:24px;padding:30px">불러오는 중…</p>';
+  try{await loadAll();GR.rows=latestOnly(await loadRows(CLS))}catch(e){if(/pin/.test(e.message||'')){PIN=null;SS.set('mt_pin',null);return pinGate(renderGrader)}app.innerHTML='<p style="padding:30px">불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>';return}
+  drawGrader();ocPost({t:'hello'})}
+function drawGrader(){const r=GR.cur;const done=GR.rows.filter(x=>x.oral_score!=null).length;
+  app.innerHTML=`<div class="grw"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h1 style="font-size:30px">🔒 구술 평가 채점 창 · ${esc(CLS)}반</h1><span class="pill">채점 ${done} / ${GR.rows.length}</span></div>
+   ${r?`<div class="grcur card"><div class="row" style="gap:18px;align-items:flex-start;flex-wrap:nowrap">
+      <canvas class="sus" id="grC" style="height:300px;width:auto;flex:none"></canvas>
+      <div class="col" style="gap:10px;flex:1;min-width:0"><h2 style="font-size:34px;margin:0">🙋 ${esc(r.student_no)}번 목격자</h2>
+       <div class="en grans">${[1,2,3,4,5].map(n=>`<span>${CIRC[n]} ${esc(SUS[r.suspect].en[n-1])} ${dot(r.colors[n],18)} <b>${esc(r.colors[n])}</b></span>`).join('')}</div>
+       <div class="grbtns">${ORAL.map(([v,t],i)=>`<button class="grb ${r.oral_score===v?'on':''}" data-gs="${v}"><b>${v}</b><span>${i+1}키 · ${t}</span></button>`).join('')}</div>
+       <input id="grMemo" placeholder="메모 (예: 색은 맞았는데 문장이 끊김)" value="${esc(r.memo||'')}" style="border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:18px">
+       <small id="grSt" class="soft">칠판에서 목격자를 고르면 여기 자동으로 떠요. 숫자 키 1~5로도 채점돼요.</small></div></div></div>`
+     :`<div class="card" style="padding:30px;text-align:center"><p style="font-family:var(--f-d);font-size:26px;margin:0">칠판 창에서 목격자를 고르면 여기에 나타나요 👀</p><p class="soft" style="margin:6px 0 0">아래 명단에서 직접 골라도 돼요.</p></div>`}
+   <div class="grlist">${GR.rows.map(x=>`<button class="grrow ${x===r?'cur':''} ${x.oral_score!=null?'done':''}" data-gid="${x.id}"><b>${esc(x.student_no)}번</b><span>${x.oral_score!=null?'구술 '+x.oral_score:'—'}</span></button>`).join('')}</div></div>`;
+  if(r)paintSus($('#grC'),r.suspect,r.colors,{markers:true});
+  $$('[data-gid]').forEach(b=>b.onclick=()=>{GR.cur=GR.rows.find(x=>x.id===b.dataset.gid);drawGrader()});
+  const setO=async v=>{r.oral_score=v;$$('[data-gs]').forEach(b=>b.classList.toggle('on',+b.dataset.gs===v));$('#grSt').textContent='저장 중…';
+    try{await saveScores(r);ocPost({t:'score',id:r.id,oral:v});$('#grSt').textContent=`✅ ${r.student_no}번 ${v}점 저장했어요`;setTimeout(()=>{if(GR.cur===r)drawGrader()},500)}catch(e){$('#grSt').textContent='⚠️ 저장 실패 — 다시 눌러 주세요'}};
+  $$('[data-gs]').forEach(b=>b.onclick=()=>setO(+b.dataset.gs));
+  const m=$('#grMemo');if(m)m.onchange=async()=>{r.memo=m.value;try{await saveScores(r);ocPost({t:'memo',id:r.id,memo:r.memo});$('#grSt').textContent='✅ 메모 저장'}catch(e){$('#grSt').textContent='⚠️ 메모 저장 실패'}};
+  document.onkeydown=e=>{if(!GR.cur||e.target.matches('input'))return;const i='12345'.indexOf(e.key);if(i>=0)setO(ORAL[i][0])}}
+if(IS_GRADER&&OC)OC.addEventListener('message',async e=>{const m=e.data||{};
+  if(m.t==='case'){if(m.cls&&m.cls!==CLS){CLS=m.cls;try{GR.rows=latestOnly(await loadRows(CLS))}catch(err){}}let r=GR.rows.find(x=>x.id===m.id);
+    if(!r){try{GR.rows=latestOnly(await loadRows(CLS));r=GR.rows.find(x=>x.id===m.id)}catch(err){}}if(r){GR.cur=r;drawGrader();try{window.focus()}catch(err){}}}
+  if(m.t==='score'){const r=GR.rows.find(x=>x.id===m.id);if(r){r.oral_score=m.oral;drawGrader()}}});
+Object.assign(EN_DICT,{"🪟 채점 창 따로 열기":"🪟 Open grading window","🪟 채점 창":"🪟 Grading window"});
+if(IS_GRADER){applyBI();renderGrader()}else{
 applyBI();
 render();
-if(!STUDENT&&!PIN)checkLock(true);
+if(!STUDENT&&!PIN)checkLock(true);}
 </script></body></html>
