@@ -315,6 +315,7 @@ html.bi .hubc .htitle .tr{font-family:var(--f-t);font-weight:800;font-size:17px;
 .sthard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:3px solid #E6DCCB;background:#fff;border-radius:14px;padding:8px 14px;font:inherit;cursor:pointer;text-align:left}
 .sthard b{font-family:var(--f-d);font-weight:400;font-size:22px}.sthard span{font-size:15px;color:var(--soft,#777)}.sthard.on{border-color:#E8483B;background:#FFE9E6}
 .stmode.flip{background:#E8483B!important;color:#fff!important}.stcard.flip{box-shadow:0 0 0 10px #E8483B}
+
 </style>
 </head>
 <body>
@@ -1648,6 +1649,13 @@ document.addEventListener('click',e=>{if(e.target.closest('#qrBtn'))qrOpen()});
 Object.assign(EN_DICT,{"📱 학생 접속":"📱 Student link","📱 학생 접속 QR":"📱 Student QR","🎮 자유 활동":"🎮 Free play","🗑 학생 지우기":"🗑 Delete student","✕ 지우기 그만":"✕ Stop deleting","지울 학생 번호를 누르세요":"Tap the number to delete","🎮 일찍 끝낸 학생 자유 활동":"🎮 Free play for early finishers","📮 제출한 학생만":"📮 Submitted only","👥 모두":"👥 Everyone","끄기":"Off","꺼짐":"Off","모두 열림":"Open to all","제출한 학생만":"Submitted only","🎮 자유 활동 하러 가기":"🎮 Go to free play","몽타주를 다 낸 수사관을 위한 혼자 하는 훈련이에요. 소리는 이어폰으로 들어요.":"Solo training for detectives who have handed in their sketch. Use earphones.","🏫 지금 수업하는 반":"🏫 Current class","바꾸면 채점표 · 학생 링크 · QR · 반별 기록이 이 반으로 바뀌어요.":"Changing this switches the score sheet, student link, QR and class records.","주소":"Address","🖨 QR 인쇄":"🖨 Print QR"});
 
 if(STUDENT)checkFree();
+/* ---------- 몽타주 만들기: 복사·붙여넣기 막기 ---------- */
+{const inMake=()=>typeof ROUTE!=='undefined'&&ROUTE&&ROUTE.name==='make';let lastT=0;
+ const warn=()=>{const n=Date.now();if(n-lastT>1500){lastT=n;toast('✋ 붙여넣기는 안 돼요. 직접 써요! ✍️')}};
+ ['paste','drop'].forEach(t=>document.addEventListener(t,e=>{if(inMake()){e.preventDefault();e.stopPropagation();warn()}},true));
+ ['copy','cut','dragstart','contextmenu'].forEach(t=>document.addEventListener(t,e=>{if(inMake()){e.preventDefault()}},true));
+ document.addEventListener('beforeinput',e=>{if(inMake()&&/FromPaste|FromDrop|FromYank|insertReplacementText/.test(e.inputType||'')){e.preventDefault();warn()}},true);}
+Object.assign(EN_DICT,{"✋ 붙여넣기는 안 돼요. 직접 써요! ✍️":"✋ No pasting. Type it yourself! ✍️"});
 applyBI();
 render();
 if(!STUDENT&&!PIN)checkLock(true);
